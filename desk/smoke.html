@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Audio test · Mono Cue</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="smoke.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Web Audio test</h1><a href="../">Back to Mono Cue</a></header>
+    <section class="console">
+      <h2 id="outcome" role="status">Rendering offline…</h2>
+      <p>Web Audio mixes stereo through a one-channel speaker input. With the player’s own samples, every frame must match exactly. Nothing plays out loud.</p>
+      <p>A second pass uses the browser’s WAV decoder. Its scaling can differ slightly. This check allows one PCM16 count of maximum error and requires the pickup to pass in A and lose energy in B. Errors below are in PCM16 counts.</p>
+      <ol id="results"></ol>
+    </section>
+  </main>
+</body>
+</html>

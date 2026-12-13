@@ -1,0 +1,74 @@
+{
+  "signal": {
+    "fileSha256": "5ad42459c0ade20552d738a9a2fc2fc713c853680c06505d9392d092cd639c11",
+    "sampleRate": 48000,
+    "window": [
+      57600,
+      76800
+    ],
+    "channelPeaks": [
+      19932,
+      19309
+    ],
+    "channelSquares": [
+      "2440735085516",
+      "2386603339531"
+    ],
+    "program": {
+      "role": "program",
+      "status": "PASS",
+      "frames": 153600,
+      "stereoSquares": "4827338425047",
+      "sumSquares": "7886350082259",
+      "retainedPower": 0.8168424696868251,
+      "changeDb": -0.879,
+      "fullyCancelled": false
+    },
+    "cue": {
+      "role": "cue",
+      "status": "PASS",
+      "frames": 19200,
+      "stereoSquares": "861224161132",
+      "sumSquares": "1722014444566",
+      "retainedPower": 0.9997481040839415,
+      "changeDb": -0.001,
+      "fullyCancelled": false
+    }
+  },
+  "hollow": {
+    "fileSha256": "1e7a972a203c116f8f91ad0c239604153eb45eb140f5b7b44275ba2d0e659245",
+    "sampleRate": 48000,
+    "window": [
+      57600,
+      76800
+    ],
+    "channelPeaks": [
+      19932,
+      19309
+    ],
+    "channelSquares": [
+      "2440735085516",
+      "2386603339531"
+    ],
+    "program": {
+      "role": "program",
+      "status": "PASS",
+      "frames": 153600,
+      "stereoSquares": "4827338425047",
+      "sumSquares": "7886350082259",
+      "retainedPower": 0.8168424696868251,
+      "changeDb": -0.879,
+      "fullyCancelled": false
+    },
+    "cue": {
+      "role": "cue",
+      "status": "LOSS",
+      "frames": 19200,
+      "stereoSquares": "861224161132",
+      "sumSquares": "433877698",
+      "retainedPower": 0.00025189591605843226,
+      "changeDb": -35.988,
+      "fullyCancelled": false
+    }
+  }
+}

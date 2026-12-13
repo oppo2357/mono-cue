@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ecebe5">
+  <meta name="description" content="Hear what a whole-track meter misses. Compare two game cues or check your own 16-bit stereo WAV on this device.">
+  <title>Mono Cue · Stereo to mono check</title>
+  <link rel="icon" href="desk/mark.svg">
+  <link rel="stylesheet" href="desk/panel.css">
+  <link rel="preload" href="desk/fonts/IBMPlexSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="desk/panel.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="desk/mark.svg" alt="" width="54" height="46">Mono Cue</h1>
+    <span class="subline">Stereo to mono check</span>
+    <div class="local">
+      <button type="button" class="plain" id="select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V5H9L12 8H21V11M3 20L6 11H23L20 20Z"/></svg>Open WAV</button>
+      <input type="file" id="local" accept=".wav,audio/wav" hidden>
+      <span>Stays on your device</span>
+    </div>
+  </header>
+  <section class="console" aria-label="Audio monitor">
+    <div class="intro">
+      <div>
+        <h2 id="heading">Listen for the pickup.</h2>
+        <p id="explain">Both takes lose 0.88 dB overall. Compare the four rising notes inside the marked region.</p>
+      </div>
+      <button type="button" class="play" id="compare" disabled><span></span><b>Play A then B · Mono</b></button>
+      <button type="button" class="plain" id="reset" hidden>Back to examples</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="instrument">
+      <div class="left">
+        <div class="source">
+          <fieldset id="takes"><legend>Source recording</legend>
+            <label><input type="radio" name="take" value="signal"><span>Take A</span></label>
+            <label><input type="radio" name="take" value="hollow" checked><span>Take B</span></label>
+          </fieldset>
+          <strong id="filename" hidden></strong>
+          <span class="meta" id="info">PCM 16 · 48 kHz</span>
+        </div>
+        <div class="screen">
+          <div id="selectorBar" aria-hidden="true">
+            <div class="region"></div>
+          </div>
+          <div id="signals">
+            <div class="axis" aria-hidden="true"><span>L</span><span>R</span><span>M</span></div>
+            <div id="plot">
+              <canvas aria-label="Waveforms for left, right and the mono sum" role="img"></canvas>
+              <i class="cursor" hidden></i>
+            </div>
+          </div>
+          <div class="ruler" aria-hidden="true"></div>
+          <div class="screenFoot"><span>M = (L + R) / 2</span><span id="interval">1.200 – 1.600 s</span></div>
+        </div>
+        <div class="transport">
+          <button type="button" id="playCue" disabled><span></span><b>Play cue</b></button>
+          <button type="button" id="playFile" disabled><span></span><b>Full take</b></button>
+          <fieldset id="monitor"><legend>Listen in</legend>
+            <label><input type="radio" name="mode" value="stereo"><span>Stereo</span></label>
+            <label><input type="radio" name="mode" value="mono" checked><span>Mono</span></label>
+          </fieldset>
+        </div>
+      </div>
+      <section class="meter" aria-label="Mono measurement">
+        <div class="meters" aria-live="polite" aria-atomic="true">
+          <div class="cue">
+            <div class="tag"><span id="cueLabel">Cue · Take B</span><b id="cueStatus">…</b></div>
+            <div class="value"><span id="cueValue">—</span> <small>dB</small></div>
+            <div class="bar" aria-hidden="true"><i id="strength"></i><em></em></div>
+            <div class="labels" aria-hidden="true"><span>−40</span><span>−30</span><span>−20</span><span>−6</span><span>0</span></div>
+          </div>
+          <div class="program">
+            <div class="tag"><span>Whole track</span><b id="progStatus">…</b></div>
+            <div class="secondary"><span id="progValue">—</span> dB</div>
+          </div>
+        </div>
+        <p id="meaning">Loading the examples…</p>
+        <form id="edit">
+          <div class="editHeading"><strong>Cue frames</strong><button type="button" class="link" id="default">Reset</button></div>
+          <div class="bounds">
+            <label>First<input id="first" type="text" inputmode="numeric" value="57600" required pattern="[0-9]+"></label>
+            <label>End, excluded<input id="end" type="text" inputmode="numeric" value="76800" required pattern="[0-9]+"></label>
+            <button type="submit" aria-label="Apply cue frames" title="Apply cue frames" id="apply" disabled>Set</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="caption">
+      <div><span id="lamp"></span><span id="state" role="status">Loading</span></div>
+      <span class="rules">Saved Knolo rules · <button type="button" id="reveal" class="link" aria-controls="proof">Verify in CLI</button></span>
+      <span>Monitor volume</span><input type="range" min="0" max="100" value="70" aria-label="Monitor volume" id="level">
+    </div>
+    <noscript>This meter needs JavaScript. The repository also has a command-line checker.</noscript>
+  </section>
+  <footer>
+    <details>
+      <summary>What the meter checks</summary>
+      <p>Compare the mean energy of the equal-weight mono signal with the average energy of the left and right channels. Every reading shows the change after folding to mono, regardless of the listening mode. The vertical line marks 25% retained energy (about −6.02 dB).</p>
+      <p>Below 25%, the result is LOSS. Below 128 counts of stereo RMS on a signed 16-bit scale, it is REVIEW instead. This is a project threshold. A loud sound over the same interval can hide a missing cue. Listen as well.</p>
+      <p>These two takes swap right-channel polarity between the pickup at 1.2 s and its reversed flourish at 2.4 s. Their whole-track readings are identical. Use headphones for the stereo comparison.</p>
+      <p>For your own files, choose stereo 16-bit PCM WAV up to 64 MiB. Each frame contains a left and a right sample. Drag across the trace or enter the first and end frames and press Set. Editing a range stops playback. Press Escape to stop at any time.</p>
+    </details>
+    <details id="proof">
+      <summary>Verify the rules with Knolo</summary>
+      <p>The browser measures audio using a saved copy of the rules. The command-line tool checks the Knolo image and receipts before applying them. A receipt checks the retrieved rule. It cannot determine which sound a player heard.</p>
+      <code>npm ci --ignore-scripts<br>npm run replay<br>node tools/check.mjs samples/hollow.wav 57600 76800</code>
+      <p><a href="evidence/results.json">Verify and cite outputs</a> · <a href="pack/pin.json">Image pin</a> · <a href="desk/smoke.html">Web Audio test</a> · <a href="https://github.com/oppo2357/mono-cue">Source and tests</a></p>
+    </details>
+    <p>offcanon studio</p>
+  </footer>
+</main>
+</body>
+</html>
